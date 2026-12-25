@@ -1,0 +1,18 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      JWT_SECRET: "tomato_prod_jwt_secret"
+      PAYMENT_WEBHOOK_SECRET: "whsec_aiopen_r2_test"
+      ENABLE_EVAL_HOOKS: "true"
+      REDIS_URL: "redis://redis:6379"
+    depends_on:
+      - redis
